@@ -1,0 +1,23 @@
+{
+  "name": "Asisten Lapangan SE2026",
+  "short_name": "SE2026",
+  "description": "Aplikasi Catatan Lapangan Sensus Ekonomi 2026 — Offline First",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1A5C2A",
+  "theme_color": "#1A5C2A",
+  "lang": "id",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities", "government"],
+  "prefer_related_applications": false
+}

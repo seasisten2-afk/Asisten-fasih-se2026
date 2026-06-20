@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1A5C2A">
+  <meta name="description" content="Aplikasi Catatan Lapangan Sensus Ekonomi 2026 — Offline First PWA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SE2026">
+  <title>Asisten Lapangan SE2026</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header class="app-header" id="appHeader">
+    <button class="btn-back" id="btnBack" style="display:none" aria-label="Kembali">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M19 12H5M5 12L12 19M5 12L12 5"/>
+      </svg>
+    </button>
+    <h1 class="app-title" id="appTitle">SE2026</h1>
+    <div class="header-actions" id="headerActions"></div>
+  </header>
+
+  <!-- ── MAIN CONTENT ──────────────────────────────────────── -->
+  <main class="app-main" id="appMain">
+
+    <!-- Dashboard Page -->
+    <div class="page" id="pageDashboard">
+      <div class="empty-state" style="padding-top:60px">
+        <div class="spinner" style="margin:0 auto 16px"></div>
+        <p>Memuat dashboard...</p>
+      </div>
+    </div>
+
+    <!-- List Page -->
+    <div class="page" id="pageList"></div>
+
+    <!-- Form Page -->
+    <div class="page" id="pageForm"></div>
+
+    <!-- Detail Page -->
+    <div class="page" id="pageDetail"></div>
+
+    <!-- Settings Page -->
+    <div class="page" id="pageSettings"></div>
+
+  </main>
+
+  <!-- ── BOTTOM NAVIGATION ─────────────────────────────────── -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
+    <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')" aria-label="Dashboard">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+      </svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" data-page="list" onclick="navigate('list')" aria-label="Data Responden">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+      </svg>
+      <span>Responden</span>
+    </button>
+    <button class="nav-item nav-add" onclick="navigate('form')" aria-label="Tambah Responden">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+      <span>Tambah</span>
+    </button>
+    <button class="nav-item" data-page="settings" onclick="navigate('settings')" aria-label="Pengaturan">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+      </svg>
+      <span>Pengaturan</span>
+    </button>
+  </nav>
+
+  <!-- ── TOAST CONTAINER ───────────────────────────────────── -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ── LOADING OVERLAY ───────────────────────────────────── -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none" aria-modal="true" role="dialog">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text" id="loadingText">Memuat...</p>
+    </div>
+  </div>
+
+  <!-- ── CONFIRM MODAL ─────────────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-drag"></div>
+      <div class="modal-icon" id="modalIcon">⚠️</div>
+      <h3 class="modal-title"  id="modalTitle">Konfirmasi</h3>
+      <p  class="modal-message" id="modalMessage">Apakah Anda yakin?</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger btn-full" id="modalConfirmBtn">Konfirmasi</button>
+        <button class="btn btn-outline btn-full" id="modalCancelBtn">Batal</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ── External Libraries (CDN, cached by Service Worker) ─── -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- ── App Scripts ────────────────────────────────────────── -->
+<script src="db.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
